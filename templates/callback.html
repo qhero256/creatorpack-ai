@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}{{ seo.title }}{% endblock %}
+{% block meta_description %}{{ seo.description }}{% endblock %}
+{% block meta_robots %}noindex,nofollow{% endblock %}
+
+{% block content %}
+<section class="callback-section">
+  <div class="callback-panel">
+    <div class="pulse-mark"></div>
+    <p class="eyebrow">{{ copy.callback.eyebrow }}</p>
+    <h1 data-callback-title>{{ callback_title|default(copy.callback.default_title) }}</h1>
+    <p data-callback-message>{{ callback_message|default(copy.callback.default_message) }}</p>
+    <a class="button button-primary" href="{{ localized_url('dashboard') }}" data-callback-action {% if not show_callback_action %}hidden{% endif %}>{{ copy.buttons.back_to_dashboard }}</a>
+  </div>
+</section>
+{% endblock %}

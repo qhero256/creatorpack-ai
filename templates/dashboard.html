@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}{{ seo.title }}{% endblock %}
+{% block meta_description %}{{ seo.description }}{% endblock %}
+
+{% block content %}
+<section class="app-section">
+  <div class="app-heading">
+    <div>
+      <p class="eyebrow">{{ copy.dashboard.eyebrow }}</p>
+      <h1>{{ copy.dashboard.title }}</h1>
+    </div>
+    <div class="connection-pill" data-connection-pill>
+      <span></span>
+      <strong>{{ copy.status.checking }}</strong>
+    </div>
+  </div>
+
+  <div class="workspace-grid">
+    <div class="workspace-main">
+      <form class="generator-panel" data-generate-form data-authenticated-panel hidden>
+        <div class="form-row two">
+          <label>
+            <span>{{ copy.dashboard.niche }}</span>
+            <input name="niche" type="text" placeholder="{{ copy.dashboard.niche_placeholder }}" required>
+          </label>
+          <label>
+            <span>{{ copy.dashboard.audience }}</span>
+            <input name="audience" type="text" placeholder="{{ copy.dashboard.audience_placeholder }}" required>
+          </label>
+        </div>
+
+        <div class="form-row two">
+          <label>
+            <span>{{ copy.dashboard.platform }}</span>
+            <select name="platform" required>
+              {% for platform in copy.dashboard.platforms %}
+              <option>{{ platform }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <label>
+            <span>{{ copy.dashboard.goal }}</span>
+            <select name="goal" required>
+              {% for goal in copy.dashboard.goals %}
+              <option>{{ goal }}</option>
+              {% endfor %}
+            </select>
+          </label>
+        </div>
+
+        <div class="form-row three">
+          <label>
+            <span>{{ copy.dashboard.tone }}</span>
+            <select name="tone" required>
+              {% for tone in copy.dashboard.tones %}
+              <option>{{ tone }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <label>
+            <span>{{ copy.dashboard.language }}</span>
+            <select name="language" required>
+              {% for language in copy.dashboard.languages %}
+              <option value="{{ language.value }}" {% if language.value == "English" and current_lang == "en" %}selected{% elif language.value == "Mandarin Chinese" and current_lang == "zh" %}selected{% elif language.value == "Hindi" and current_lang == "hi" %}selected{% elif language.value == "Spanish" and current_lang == "es" %}selected{% elif language.value == "Portuguese" and current_lang == "pt" %}selected{% endif %}>{{ language.label }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <label>
+            <span>{{ copy.dashboard.ideas_count }}</span>
+            <input name="ideas_count" type="number" min="1" max="20" value="10" required>
+          </label>
+        </div>
+
+        <div class="pollen-card" data-pollen-card hidden>
+          <div>
+            <span>{{ copy.dashboard.pollen_title }}</span>
+            <strong data-pollen-balance>{{ copy.status.checking }}</strong>
+          </div>
+          <p data-pollen-message>{{ copy.dashboard.pollen_checking }}</p>
+          <small data-pollen-model></small>
+        </div>
+
+        <div class="form-actions">
+          <button class="button button-primary" type="submit" data-generate-button>
+            <span class="button-label">{{ copy.buttons.generate_pack }}</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+          <a class="button button-soft" href="{{ localized_url('connect_pollinations') }}" data-connect-link>{{ copy.buttons.connect }}</a>
+        </div>
+
+        <div class="generation-status" data-generation-status hidden aria-live="polite">
+          <div class="generation-status-head">
+            <span aria-hidden="true"></span>
+            <strong data-generation-status-title>{{ copy.dashboard.generation_status_title }}</strong>
+          </div>
+          <p data-generation-status-message>{{ copy.dashboard.generation_status_message }}</p>
+          <small data-generation-status-attempt></small>
+        </div>
+
+        <p class="form-note">
+          {{ copy.dashboard.note }}
+        </p>
+      </form>
+
+      <div class="connect-required" data-connect-required>
+        <h2>{{ copy.dashboard.connect_title }}</h2>
+        <p>{{ copy.dashboard.connect_text }}</p>
+        <a class="button button-primary" href="{{ localized_url('connect_pollinations') }}" data-connect-link>{{ copy.buttons.connect }}</a>
+      </div>
+    </div>
+
+    <aside class="side-panel">
+      <div class="side-stat">
+        <span>{{ copy.dashboard.output }}</span>
+        <strong>{{ copy.dashboard.asset_count }}</strong>
+        <p>{{ copy.dashboard.asset_text }}</p>
+      </div>
+      <div class="side-list">
+        <h2>{{ copy.dashboard.pack_contents }}</h2>
+        <ul>
+          {% for item in copy.dashboard.side_items %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

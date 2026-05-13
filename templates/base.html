@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="{{ current_language.html_lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{% block meta_description %}{{ seo.description }}{% endblock %}">
+  <meta name="keywords" content="{{ seo.keywords }}">
+  <meta name="author" content="Qhero.net">
+  <meta name="robots" content="{% block meta_robots %}index,follow{% endblock %}">
+  <meta name="theme-color" content="#080a12">
+  <link rel="canonical" href="{{ canonical_url }}">
+  {% for alt in alternate_links %}
+  <link rel="alternate" hreflang="{{ alt.hreflang }}" href="{{ alt.url }}">
+  {% endfor %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ app_name }}">
+  <meta property="og:locale" content="{{ current_language.locale }}">
+  <meta property="og:title" content="{{ seo.title }}">
+  <meta property="og:description" content="{{ seo.description }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:image" content="{{ get_base_url() }}{{ url_for('static', filename='img/logo.svg') }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ seo.title }}">
+  <meta name="twitter:description" content="{{ seo.description }}">
+  <meta name="twitter:image" content="{{ get_base_url() }}{{ url_for('static', filename='img/logo.svg') }}">
+  <title>{% block title %}{{ seo.title }}{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="{{ url_for('static', filename='img/logo.svg') }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/logo.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": {{ app_name|tojson }},
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "url": {{ canonical_url|tojson }},
+      "inLanguage": {{ current_language.html_lang|tojson }},
+      "description": {{ seo.description|tojson }},
+      "creator": {
+        "@type": "Organization",
+        "name": "Qhero.net",
+        "url": "https://qhero.net"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="{{ localized_url('home') }}" aria-label="{{ app_name }} {{ copy.nav.home }}">
+        <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="CreatorPack AI logo" width="38" height="38">
+        <span>{{ app_name }}</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="{{ localized_url('home') }}">{{ copy.nav.home }}</a>
+        <a href="{{ localized_url('dashboard') }}">{{ copy.nav.dashboard }}</a>
+        <a href="{{ localized_url('results') }}">{{ copy.nav.results }}</a>
+      </nav>
+      <div class="language-switcher" aria-label="{{ copy.nav.language }}">
+        {% for lang in language_links %}
+        <a class="language-link {% if lang.code == current_lang %}is-active{% endif %}" href="{{ lang.url }}" hreflang="{{ lang.hreflang }}">{{ lang.short }}</a>
+        {% endfor %}
+      </div>
+      <div class="header-actions">
+        <button class="icon-button key-status" type="button" data-key-indicator title="{{ copy.status.connection_status }}" aria-label="{{ copy.status.connection_status }}">
+          <span></span>
+        </button>
+        <div class="user-menu" data-user-menu hidden>
+          <button class="user-menu-button" type="button" data-user-menu-button aria-haspopup="true" aria-expanded="false">
+            <span class="user-avatar" aria-hidden="true">CP</span>
+            <span>{{ copy.user_menu.label }}</span>
+          </button>
+          <div class="user-menu-panel" data-user-menu-panel hidden>
+            <div class="user-menu-head">
+              <span class="user-avatar large" aria-hidden="true">CP</span>
+              <div>
+                <strong>{{ copy.user_menu.title }}</strong>
+                <p>{{ copy.user_menu.subtitle }}</p>
+              </div>
+            </div>
+            <dl class="user-menu-stats">
+              <div>
+                <dt>{{ copy.user_menu.connected }}</dt>
+                <dd data-user-menu-connection>{{ copy.status.connected }}</dd>
+              </div>
+              <div>
+                <dt>{{ copy.user_menu.saved_jobs }}</dt>
+                <dd data-user-menu-jobs>0</dd>
+              </div>
+              <div>
+                <dt>{{ copy.user_menu.last_job }}</dt>
+                <dd data-user-menu-last>{{ copy.user_menu.never }}</dd>
+              </div>
+              <div>
+                <dt>{{ copy.user_menu.pollen }}</dt>
+                <dd data-user-menu-pollen>--</dd>
+              </div>
+            </dl>
+            <div class="user-history">
+              <div class="user-history-title">{{ copy.user_menu.history }}</div>
+              <div class="user-history-list" data-user-history-list></div>
+            </div>
+          </div>
+        </div>
+        <a class="button button-ghost" href="{{ localized_url('dashboard') }}">{{ copy.buttons.open_app }}</a>
+      </div>
+    </header>
+
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <div>&copy; 2026 | CreatorPack AI - {{ copy.footer.rights }} | Powered by <a href="https://qhero.net" target="_blank" rel="noopener">Qhero.net</a></div>
+      <nav class="footer-links" aria-label="Legal">
+        <a href="{{ localized_url('terms') }}">{{ copy.footer.terms }}</a>
+        <a href="{{ localized_url('privacy') }}">{{ copy.footer.privacy }}</a>
+        <a href="mailto:hola@qhero.net">{{ copy.footer.contact }}</a>
+        <a href="{{ localized_url('faq') }}">{{ copy.footer.faq }}</a>
+      </nav>
+    </footer>
+  </div>
+
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+  <div class="cookie-banner" data-cookie-banner hidden role="dialog" aria-live="polite" aria-label="{{ copy.cookie.title }}">
+    <div>
+      <strong>{{ copy.cookie.title }}</strong>
+      <p>{{ copy.cookie.text }} <a href="{{ localized_url('privacy') }}">{{ copy.cookie.privacy }}</a></p>
+    </div>
+    <div class="cookie-actions">
+      <button class="button button-soft" type="button" data-cookie-reject>{{ copy.cookie.reject }}</button>
+      <button class="button button-primary" type="button" data-cookie-accept>{{ copy.cookie.accept }}</button>
+    </div>
+  </div>
+  <script>
+    window.APP_BASE_URL = {{ (get_base_url() if get_base_url is defined else 'https://creatorpack.qhero.net')|tojson }};
+    window.API_GENERATE_URL = {{ url_for('api_generate')|tojson }};
+    window.API_POLLINATIONS_STATUS_URL = {{ url_for('api_pollinations_status')|tojson }};
+    window.CONNECT_URL = {{ localized_url('connect_pollinations')|tojson }};
+    window.DASHBOARD_URL = {{ localized_url('dashboard')|tojson }};
+    window.RESULTS_URL = {{ localized_url('results')|tojson }};
+    window.CURRENT_LANG = {{ current_lang|tojson }};
+    window.LANGUAGE_DASHBOARD_URLS = {{ language_dashboard_urls|tojson }};
+    window.CREATORPACK_I18N = {{ js_i18n|tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

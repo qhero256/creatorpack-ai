@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}{{ seo.title }}{% endblock %}
+{% block meta_description %}{{ seo.description }}{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">{{ copy.home.eyebrow }}</p>
+      <h1>{{ copy.home.title }}</h1>
+      <p class="hero-lede">
+        {{ copy.home.lede }}
+      </p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="{{ localized_url('connect_pollinations') }}" data-connect-link>{{ copy.buttons.connect }}</a>
+        <a class="button button-soft" href="{{ localized_url('dashboard') }}">{{ copy.buttons.view_dashboard }}</a>
+      </div>
+      <div class="trust-row" aria-label="{{ copy.home.outputs_label }}">
+        {% for item in copy.home.trust %}
+        <span>{{ item }}</span>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="preview-mockup" aria-label="{{ copy.home.preview_label }}">
+      <div class="mockup-toolbar">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="mockup-body">
+        <div class="metric-strip">
+          <div>
+            <strong>10</strong>
+            <span>{{ copy.home.metric_ideas }}</span>
+          </div>
+          <div>
+            <strong>5</strong>
+            <span>{{ copy.home.metric_hooks }}</span>
+          </div>
+          <div>
+            <strong>7</strong>
+            <span>{{ copy.home.metric_plan }}</span>
+          </div>
+        </div>
+        <div class="mockup-card hot">
+          <span>{{ copy.home.hook_label }}</span>
+          <p>{{ copy.home.hook_text }}</p>
+        </div>
+        <div class="mockup-split">
+          <div class="mockup-card">
+            <span>{{ copy.home.caption_label }}</span>
+            <p>{{ copy.home.caption_text }}</p>
+          </div>
+          <div class="image-tile">
+            <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="{{ app_name }} logo">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="guide-band" aria-label="{{ copy.home.guide_label }}">
+  <div class="section-heading">
+    <p class="eyebrow">{{ copy.home.guide_eyebrow }}</p>
+    <h2>{{ copy.home.guide_title }}</h2>
+  </div>
+  <div class="guide-grid">
+    {% for card in copy.home.guide_cards %}
+    <article class="guide-card">
+      <span class="guide-step">{{ "%02d"|format(loop.index) }}</span>
+      <h3>{{ card.title }}</h3>
+      <p>{{ card.text|replace("enter.pollinations.ai", '<a href="https://enter.pollinations.ai" target="_blank" rel="noopener">enter.pollinations.ai</a>')|safe }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="feature-band" aria-label="{{ copy.home.features_label }}">
+  <div class="section-heading">
+    <p class="eyebrow">{{ copy.home.features_eyebrow }}</p>
+    <h2>{{ copy.home.features_title }}</h2>
+  </div>
+  <div class="feature-grid">
+    {% for feature in copy.home.features %}
+    <article class="feature-card">
+      <div class="feature-icon">{{ "%02d"|format(loop.index) }}</div>
+      <h3>{{ feature.title }}</h3>
+      <p>{{ feature.text }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="cta-band">
+  <div>
+    <p class="eyebrow">{{ copy.home.cta_eyebrow }}</p>
+    <h2>{{ copy.home.cta_title }}</h2>
+  </div>
+  <a class="button button-primary" href="{{ localized_url('dashboard') }}">{{ copy.buttons.start_creating }}</a>
+</section>
+{% endblock %}

@@ -1,0 +1,14 @@
+.env
+__pycache__/
+*.py[cod]
+*.log
+*.zip
+*.tar.gz
+.venv/
+venv/
+env/
+.DS_Store
+instance/
+.pytest_cache/
+generated/*
+!generated/.gitkeep

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}{{ seo.title }}{% endblock %}
+{% block meta_description %}{{ seo.description }}{% endblock %}
+
+{% block content %}
+<section class="results-section">
+  <div class="results-header">
+    <div>
+      <p class="eyebrow">{{ copy.results.eyebrow }}</p>
+      <h1>{{ copy.results.title }}</h1>
+    </div>
+    <div class="result-actions">
+      <button class="button button-soft" type="button" data-download-markdown>{{ copy.buttons.download_markdown }}</button>
+      <button class="button button-soft" type="button" data-clear-results>{{ copy.buttons.clear_results }}</button>
+      <a class="button button-primary" href="{{ localized_url('dashboard') }}">{{ copy.buttons.generate_another }}</a>
+    </div>
+  </div>
+
+  <div class="empty-state" data-empty-results hidden>
+    <h2>{{ copy.results.empty_title }}</h2>
+    <p>{{ copy.results.empty_text }}</p>
+    <a class="button button-primary" href="{{ localized_url('dashboard') }}">{{ copy.buttons.open_dashboard }}</a>
+  </div>
+
+  <div class="results-grid" data-results-root></div>
+</section>
+{% endblock %}

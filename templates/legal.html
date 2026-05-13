@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}{{ seo.title }}{% endblock %}
+{% block meta_description %}{{ seo.description }}{% endblock %}
+
+{% block content %}
+<section class="legal-section">
+  <div class="legal-header">
+    <p class="eyebrow">{{ legal_page.eyebrow }}</p>
+    <h1>{{ legal_page.title }}</h1>
+    <p>{{ legal_page.lede }}</p>
+    <small>{{ legal_page.updated }}</small>
+  </div>
+
+  <div class="legal-layout">
+    <article class="legal-panel">
+      {% for section in legal_page.sections %}
+      <section class="legal-copy-block">
+        <h2>{{ section.title }}</h2>
+        {% for paragraph in section.body %}
+        <p>{{ paragraph|replace("hola@qhero.net", '<a href="mailto:hola@qhero.net">hola@qhero.net</a>')|safe }}</p>
+        {% endfor %}
+      </section>
+      {% endfor %}
+
+      {% if legal_page.contact_email %}
+      <div class="legal-contact-card">
+        <strong>{{ legal_page.contact_email }}</strong>
+        <a class="button button-primary" href="mailto:{{ legal_page.contact_email }}">{{ copy.footer.contact }}</a>
+      </div>
+      {% endif %}
+    </article>
+
+    <aside class="legal-side">
+      <a href="{{ localized_url('terms') }}">{{ copy.footer.terms }}</a>
+      <a href="{{ localized_url('privacy') }}">{{ copy.footer.privacy }}</a>
+      <a href="{{ localized_url('contact') }}">{{ copy.footer.contact }}</a>
+      <a href="{{ localized_url('faq') }}">{{ copy.footer.faq }}</a>
+    </aside>
+  </div>
+</section>
+{% endblock %}
